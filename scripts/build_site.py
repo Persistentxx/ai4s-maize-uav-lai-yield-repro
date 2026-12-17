@@ -74,7 +74,9 @@ def main() -> None:
     serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace(
         "</", "<\\/"
     )
-    output.write_text(f"window.REPRO_DATA={serialized};\n", encoding="utf-8")
+    output.write_text(
+        f"window.REPRO_DATA={serialized};\n", encoding="utf-8", newline="\n"
+    )
     print(f"Wrote {output} ({output.stat().st_size} bytes)")
 
 

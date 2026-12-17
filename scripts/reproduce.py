@@ -218,7 +218,9 @@ def main() -> None:
         },
     }
     (RESULTS / "summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
     enriched_audit = {
@@ -229,6 +231,7 @@ def main() -> None:
     (RESULTS / "digitization_audit.json").write_text(
         json.dumps(enriched_audit, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
 
     report_lines = [
@@ -274,7 +277,7 @@ def main() -> None:
         "- 本复现不擅自改写原表；没有原始反射率时，也不声称作出了新的指数计算验证。",
     ]
     (RESULTS / "validation_report.md").write_text(
-        "\n".join(report_lines) + "\n", encoding="utf-8"
+        "\n".join(report_lines) + "\n", encoding="utf-8", newline="\n"
     )
     print("Reproduction summary written to results/summary.json")
 
