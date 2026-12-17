@@ -1,0 +1,6 @@
+vegetation_index,formula_as_interpreted,reference,editorial_note
+NDVI,(Rnir-Rred)/(Rnir+Rred),18,Fraction parentheses restored from the displayed two-line fraction; flattened PDF text omits grouping.
+EVI,2.5(Rnir-Rred)/(Rnir+6Rred-7.5Rblue+1),19,Formula as shown in Table 1.
+SAVI,(1+L)(Rnir-Rred)/(Rnir+Rred+L),20,L=0.5 as stated below the table.
+OSAVI,[(1+0.16)(Rnir-Rred)]/(Rnir+Rred+0.6),21,"The denominator is printed as +0.6 in both the PDF text layer and rendered table; this differs from the common OSAVI +0.16 form and is preserved as a reproducibility finding."
+GNDVI,(Rred-Rg)/(Rred+Rgreen),22,"Recorded exactly as printed; the displayed terms differ from the common (NIR-Green)/(NIR+Green) GNDVI definition and warrant verification with the authors/code."

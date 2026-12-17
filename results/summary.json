@@ -1,0 +1,243 @@
+{
+  "composition": {
+    "source_pdf_sha256": "553800d5f1e1a3b1ca71215393de6c75512ce30cd9fbcc86da4a9456d25ad6c3",
+    "raw_observations_available": false,
+    "reproduction_type": "published-figure digitization plus literature-value verification",
+    "scatter_points": 90,
+    "heatmap_cells": 40
+  },
+  "lai_validation": {
+    "reported_table2": {
+      "NDVI": {
+        "r_squared": 0.826,
+        "standard_error": 0.051,
+        "relative_error_pct": 9.7,
+        "rmse": 1.113,
+        "validation_n": 30
+      },
+      "EVI": {
+        "r_squared": 0.832,
+        "standard_error": 0.037,
+        "relative_error_pct": 9.5,
+        "rmse": 1.177,
+        "validation_n": 30
+      },
+      "SAVI": {
+        "r_squared": 0.687,
+        "standard_error": 0.132,
+        "relative_error_pct": 11.6,
+        "rmse": 1.551,
+        "validation_n": 30
+      },
+      "OSAVI": {
+        "r_squared": 0.643,
+        "standard_error": 0.135,
+        "relative_error_pct": 12.2,
+        "rmse": 1.414,
+        "validation_n": 30
+      },
+      "GNDVI": {
+        "r_squared": 0.834,
+        "standard_error": 0.016,
+        "relative_error_pct": 8.3,
+        "rmse": 1.021,
+        "validation_n": 30
+      }
+    },
+    "digitized_recompute": {
+      "GNDVI": {
+        "n": 30,
+        "measured_mean": 5.6006,
+        "predicted_mean": 5.4837,
+        "bias_predicted_minus_measured": -0.1169,
+        "mae": 0.3564,
+        "rmse": 0.4244,
+        "mape_pct": 6.519,
+        "pearson_r": 0.9305,
+        "r_squared_against_measured": 0.8533,
+        "template_score_min": 0.7937,
+        "paper_reported_relative_error_pct": 8.3,
+        "paper_reported_rmse": 1.021,
+        "digitized_minus_reported_rmse": -0.5966
+      },
+      "EVI": {
+        "n": 30,
+        "measured_mean": 5.8691,
+        "predicted_mean": 5.8583,
+        "bias_predicted_minus_measured": -0.0108,
+        "mae": 0.2634,
+        "rmse": 0.3053,
+        "mape_pct": 4.553,
+        "pearson_r": 0.9491,
+        "r_squared_against_measured": 0.9004,
+        "template_score_min": 0.8125,
+        "paper_reported_relative_error_pct": 9.5,
+        "paper_reported_rmse": 1.177,
+        "digitized_minus_reported_rmse": -0.8717
+      },
+      "NDVI": {
+        "n": 30,
+        "measured_mean": 5.1024,
+        "predicted_mean": 5.2588,
+        "bias_predicted_minus_measured": 0.1564,
+        "mae": 0.3527,
+        "rmse": 0.4111,
+        "mape_pct": 6.842,
+        "pearson_r": 0.953,
+        "r_squared_against_measured": 0.8135,
+        "template_score_min": 0.7937,
+        "paper_reported_relative_error_pct": 9.7,
+        "paper_reported_rmse": 1.113,
+        "digitized_minus_reported_rmse": -0.7019
+      }
+    },
+    "interpretation": "Digitized recompute validates trend/order only; published table values remain authoritative."
+  },
+  "yield_model_heatmaps": {
+    "r2_matrix": {
+      "NDVI": {
+        "T1": 0.472,
+        "T2": 0.864,
+        "T3": 0.735,
+        "T1-3": 0.864
+      },
+      "EVI": {
+        "T1": 0.343,
+        "T2": 0.527,
+        "T3": 0.527,
+        "T1-3": 0.735
+      },
+      "SAVI": {
+        "T1": 0.205,
+        "T2": 0.735,
+        "T3": 0.472,
+        "T1-3": 0.527
+      },
+      "OSAVI": {
+        "T1": 0.205,
+        "T2": 0.735,
+        "T3": 0.735,
+        "T1-3": 0.735
+      },
+      "GNDVI": {
+        "T1": 0.472,
+        "T2": 0.864,
+        "T3": 0.735,
+        "T1-3": 0.996
+      }
+    },
+    "rmse_matrix_kg_hm2": {
+      "NDVI": {
+        "T1": 733.3,
+        "T2": 337.9,
+        "T3": 472.4,
+        "T1-3": 209.1
+      },
+      "EVI": {
+        "T1": 733.3,
+        "T2": 472.4,
+        "T3": 594.3,
+        "T1-3": 337.9
+      },
+      "SAVI": {
+        "T1": 867.8,
+        "T2": 594.3,
+        "T3": 594.3,
+        "T1-3": 337.9
+      },
+      "OSAVI": {
+        "T1": 996.6,
+        "T2": 594.3,
+        "T3": 733.3,
+        "T1-3": 472.4
+      },
+      "GNDVI": {
+        "T1": 867.8,
+        "T2": 337.9,
+        "T3": 594.3,
+        "T1-3": 209.1
+      }
+    },
+    "digitized_best_r2": {
+      "value": 0.996,
+      "vegetation_index": "GNDVI",
+      "period": "T1-3"
+    },
+    "digitized_best_rmse": {
+      "value": 209.1,
+      "vegetation_index": "GNDVI",
+      "period": "T1-3",
+      "tied_minimum_cells": [
+        {
+          "value": 209.1,
+          "vegetation_index": "NDVI",
+          "period": "T1-3"
+        },
+        {
+          "value": 209.1,
+          "vegetation_index": "GNDVI",
+          "period": "T1-3"
+        }
+      ]
+    },
+    "reported_best": {
+      "vegetation_index": "GNDVI",
+      "period": "T1-3",
+      "r_squared": 0.87,
+      "rmse_kg_hm2": 405.42,
+      "equation": "Y = 13226 * sum(GNDVI_Ti, i=1..3) + 3887"
+    }
+  },
+  "claim_checks": [
+    {
+      "claim": "GNDVI has the lowest reported LAI validation RMSE among five indices.",
+      "status": "supported by Table 2",
+      "evidence": "Minimum reported RMSE is 1.021 for GNDVI."
+    },
+    {
+      "claim": "Cumulative GNDVI is the best reported yield model (R²=0.87, RMSE=405.42 kg/hm²).",
+      "status": "ranking partially supported; absolute colour-map values differ",
+      "evidence": "Digitized best R² is 0.996 (GNDVI, T1-3); cumulative GNDVI digitizes to R²=0.996, RMSE=209.1. Coarse grayscale binning cannot reproduce 0.87/405.42 exactly."
+    },
+    {
+      "claim": "For GNDVI, accumulating three stages improves yield-model accuracy over any single stage.",
+      "status": "supported by digitized heatmap",
+      "evidence": "R² T1/T2/T3/T1-3=0.472/0.864/0.735/0.996; RMSE=867.8/337.9/594.3/209.1.",
+      "is_cumulative_best": true
+    },
+    {
+      "claim": "T1 models are weak: reported R² about 0.2–0.4 and RMSE about 770–1000 kg/hm².",
+      "status": "partially supported within grayscale quantization",
+      "evidence": "Digitized T1 R² range=0.205–0.472; RMSE range=733.3–996.6."
+    },
+    {
+      "claim": "Scatter-digitized point metrics should equal the printed validation metrics.",
+      "status": "not numerically equal; limitation disclosed",
+      "evidence": "Only high-confidence, separable hollow-square markers are digitized. Overlap removes outliers and printed RMSE/RE definitions cannot be recovered from pixels alone."
+    }
+  ],
+  "reported_application": {
+    "date": "2019-08-09",
+    "lai_range": [
+      2.8,
+      5.1
+    ],
+    "yield_range_kg_hm2": [
+      4800,
+      8445
+    ],
+    "independent_points": 18,
+    "lai_mean_relative_error_pct": 7.5,
+    "lai_max_relative_error_pct": 24.2,
+    "yield_mean_relative_error_pct": 8.8,
+    "yield_max_relative_error_pct": 29.0
+  },
+  "quality_checks": {
+    "scatter_rows_expected": 90,
+    "scatter_rows_actual": 90,
+    "heatmap_rows_expected": 40,
+    "heatmap_rows_actual": 40,
+    "missing_values": 0,
+    "all_assertions_passed": true
+  }
+}

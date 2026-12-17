@@ -1,0 +1,24 @@
+{
+  "desktop": {
+    "title": "玉米 LAI × 产量｜无人机遥感论文复现",
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "scatterPoints": 30,
+    "heatmapCells": 20,
+    "tableRows": 5,
+    "formulaItems": 5,
+    "warningVisible": false
+  },
+  "mobile": {
+    "innerWidth": 320,
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "bodyScrollWidth": 320,
+    "bodyClientWidth": 320,
+    "visualWidth": 320,
+    "heroWidth": 320,
+    "navToggleVisible": true
+  },
+  "interactions": "passed",
+  "console_errors": 0
+}

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="王来刚等（2020）基于无人机遥感的玉米叶面积指数与产量估算：可审计的图表数字化、统计复算与 AI4S 工作流。">
+  <title>玉米 LAI × 产量｜无人机遥感论文复现</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="页面导航">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark" aria-hidden="true">LAI</span>
+        <span>AI4S 复现实验室</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">目录</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#context">研究背景</a>
+        <a href="#workflow">工作流</a>
+        <a href="#lai">LAI 反演</a>
+        <a href="#yield">估产模型</a>
+        <a href="#audit">复现审计</a>
+        <a href="#reproduce">代码与数据</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> AI4S · 论文图表复现</p>
+          <h1>无人机遥感如何<br><span class="accent-text">同时读懂 LAI 与产量</span></h1>
+          <p class="hero-lead">复现王来刚等（2020）的核心图表、模型指标与证据链。项目从论文最终页面数字化可见证据，再由代码重新计算、审计不一致，并把结果发布为可浏览、可交互的开放报告。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#lai">探索交互图表</a>
+            <a class="button button-secondary" href="https://github.com/Persistentxx/ai4s-maize-uav-lai-yield-repro" target="_blank" rel="noreferrer">查看 GitHub 源码</a>
+          </div>
+          <p class="citation-line">玉米科学, 2020, 28(6): 88–93 · DOI: 10.13597/j.cnki.maize.science.20200613</p>
+        </div>
+        <aside class="hero-panel" aria-label="复现范围">
+          <div class="panel-orbit" aria-hidden="true">
+            <span class="orbit orbit-one"></span>
+            <span class="orbit orbit-two"></span>
+            <div class="orbit-core">
+              <span class="core-small">论文报告最优</span>
+              <strong>GNDVI</strong>
+              <span class="core-rule"></span>
+              <span class="core-small">累积三时期估产</span>
+              <div class="core-values"><span>R² 0.87</span><span>RMSE 405.42</span></div>
+            </div>
+          </div>
+          <div class="provenance-key">
+            <span><i class="key key-reported"></i>论文报告值</span>
+            <span><i class="key key-digitized"></i>像素数字化</span>
+            <span><i class="key key-recomputed"></i>本次复算</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="stat-band" aria-label="核心数字">
+      <div class="stat-grid">
+        <article class="stat-item">
+          <span class="stat-value">6</span>
+          <span class="stat-label">页论文完整解析</span>
+        </article>
+        <article class="stat-item">
+          <span class="stat-value">90</span>
+          <span class="stat-label">高置信散点标记<br>3 面板 × 30</span>
+        </article>
+        <article class="stat-item">
+          <span class="stat-value">40</span>
+          <span class="stat-label">热图单元<br>5 × 4 × 2 指标</span>
+        </article>
+        <article class="stat-item">
+          <span class="stat-value">8.3<small>%</small></span>
+          <span class="stat-label">论文报告 LAI 最小相对误差<br>GNDVI</span>
+        </article>
+      </div>
+    </section>
+
+    <div class="evidence-banner" role="note">
+      <strong>科学边界</strong>
+      <p>论文未附原始反射率、逐株 LAI 或测产表，本项目不重新训练原模型，也不把数字化像素称为原始观测。所有数值明确区分“论文报告值”与“数字复算值”。</p>
+    </div>
+
+    <section class="section" id="context">
+      <div class="section-heading">
+        <p class="section-index">01 / RESEARCH CONTEXT</p>
+        <h2>从田块到冠层：论文回答了什么</h2>
+        <p>研究用五波段无人机多光谱影像连接玉米关键生育期的 LAI 与成熟期实测产量，先筛选 LAI 监测指数，再比较单时期和累积多时期的估产表现。</p>
+      </div>
+      <div class="context-grid">
+        <article class="context-card">
+          <span class="card-tag">试验设计</span>
+          <h3>河南新乡 · 2018–2019</h3>
+          <p>共 15 个田间小区，包含郑单 958 与登海 605，设置 5 个氮肥水平。LAI 与无人机观测在拔节、抽雄、吐丝期同步进行。</p>
+          <dl class="mini-facts">
+            <div><dt>观测平台</dt><dd>八旋翼无人机</dd></div>
+            <div><dt>多光谱相机</dt><dd>MicaSense RedEdge</dd></div>
+            <div><dt>波段</dt><dd>Blue / Green / Red / Red Edge / NIR</dd></div>
+            <div><dt>地面真值</dt><dd>每小区 3 株长宽系数法；成熟期 12 m² 实收测产</dd></div>
+          </dl>
+        </article>
+        <article class="context-card context-card-highlight">
+          <span class="card-tag">证据链</span>
+          <h3>三步建模逻辑</h3>
+          <ol class="timeline">
+            <li><span>1</span><div><strong>指数 → LAI</strong><p>比较 NDVI、EVI、SAVI、OSAVI、GNDVI 的一元线性监测模型，以独立数据检验 RE 与 RMSE。</p></div></li>
+            <li><span>2</span><div><strong>单时期 → 单产</strong><p>分别在拔节 T1、抽雄 T2、吐丝 T3 建模，检查物候时期对估产的影响。</p></div></li>
+            <li><span>3</span><div><strong>累积物候 → 更稳健估产</strong><p>将 3 个生育期指数累加，分析作物生长累积信息能否减小单时相误差。</p></div></li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="workflow">
+      <div class="section-heading">
+        <p class="section-index">02 / AI4S WORKFLOW</p>
+        <h2>先写 SKILL，再让工作流驱动复现</h2>
+        <p>项目专用 SKILL 存放在 <code>.skills/maize-uav-lai-yield-repro/SKILL.md</code>。它先规定科学边界、输入、步骤和验收条件，随后才调用脚本生成数据与网页。</p>
+      </div>
+      <div class="workflow-grid">
+        <article class="workflow-step">
+          <span class="step-number">01</span>
+          <div class="step-icon" aria-hidden="true">⌁</div>
+          <h3>锁定科学问题</h3>
+          <p>原始数据不可得时，复现应做到什么、绝不能声称什么？SKILL 将其写成硬约束。</p>
+        </article>
+        <article class="workflow-step">
+          <span class="step-number">02</span>
+          <div class="step-icon" aria-hidden="true">▤</div>
+          <h3>抽取文献证据</h3>
+          <p>结构化表 1、表 2、正文指标、应用误差和公式原貌，记录 PDF 哈希与版本。</p>
+        </article>
+        <article class="workflow-step">
+          <span class="step-number">03</span>
+          <div class="step-icon" aria-hidden="true">◫</div>
+          <h3>像素数字化</h3>
+          <p>空心方形模板提取散点；色标灰度匹配读取 40 个热图单元。参数和不确定性全部留痕。</p>
+        </article>
+        <article class="workflow-step">
+          <span class="step-number">04</span>
+          <div class="step-icon" aria-hidden="true">∑</div>
+          <h3>确定性与批判复算</h3>
+          <p>由 CSV 重新计算 RMSE、MAE、偏差和趋势；不一致处作为复现发现公开，而非调参抹平。</p>
+        </article>
+        <article class="workflow-step">
+          <span class="step-number">05</span>
+          <div class="step-icon" aria-hidden="true">↗</div>
+          <h3>交互叙事与发布</h3>
+          <p>无外部依赖的响应式静态网页，图表可由键盘操作，GitHub Pages 可直接访问。</p>
+        </article>
+      </div>
+      <div class="workflow-note">
+        <p><strong>调用痕迹：</strong>创建并校验 SKILL 后，工作流按“论文抽取 → 图 1/2 数字化 → 复算审计 → 网页构建”执行；输入、输出与验收结果记录在 <a href="https://github.com/Persistentxx/ai4s-maize-uav-lai-yield-repro/blob/main/workflow/invocation_log.md" target="_blank" rel="noreferrer">workflow/invocation_log.md</a>。</p>
+      </div>
+    </section>
+
+    <section class="section" id="lai">
+      <div class="section-heading">
+        <p class="section-index">03 / LAI RETRIEVAL</p>
+        <h2>LAI 监测：五种植被指数怎样比较</h2>
+        <p>论文报告 GNDVI、EVI、NDVI 在 LAI 验证中更稳定，GNDVI 的 RE 与 RMSE 最小。下方先展示论文表格值，再给出从图 1 可分离标记得到的数字化复算。</p>
+      </div>
+
+      <div class="lai-layout">
+        <div class="chart-card">
+          <div class="card-heading">
+            <div>
+              <span class="card-kicker">Figure 1 · 交互重绘</span>
+              <h3>实测 LAI 与预测 LAI</h3>
+            </div>
+            <div class="segmented" id="scatter-tabs" role="tablist" aria-label="选择散点面板">
+              <button type="button" role="tab" aria-selected="true" data-index="GNDVI">GNDVI</button>
+              <button type="button" role="tab" aria-selected="false" data-index="NDVI">NDVI</button>
+              <button type="button" role="tab" aria-selected="false" data-index="EVI">EVI</button>
+            </div>
+          </div>
+          <div class="chart-frame">
+            <svg id="scatter-chart" role="img" aria-labelledby="scatter-title scatter-desc" viewBox="0 0 720 520" preserveAspectRatio="xMidYMid meet">
+              <title id="scatter-title">GNDVI 实测与预测 LAI 散点图</title>
+              <desc id="scatter-desc">横轴为实测叶面积指数，纵轴为预测叶面积指数。虚线为一比一参考线。</desc>
+            </svg>
+            <div id="scatter-tooltip" class="chart-tooltip" hidden></div>
+          </div>
+          <p class="chart-caption"><span class="legend-dot"></span> 每个点是图 1 中模板分数较高、可分离的空心方形标记；虚线为 1:1 线。悬停、点击或用键盘聚焦可查看点值。</p>
+        </div>
+
+        <aside class="metric-panel">
+          <span class="card-kicker">当前指数</span>
+          <div class="metric-title-row">
+            <h3 id="active-index-title">GNDVI</h3>
+            <span class="evidence-pill reported">论文报告</span>
+          </div>
+          <p id="active-equation" class="equation-chip">y = 0.351x + 1.536</p>
+          <div class="metric-grid" id="reported-metrics"></div>
+          <hr>
+          <div class="metric-title-row compact">
+            <h4>数字化复算</h4>
+            <span class="evidence-pill digitized">仅作趋势核对</span>
+          </div>
+          <div class="metric-grid metric-grid-compact" id="recomputed-metrics"></div>
+          <p class="panel-note" id="scatter-limit-note">重叠标记、压缩噪声和缺失离群点会使数字化 RMSE 系统性低于论文原始数据结果。</p>
+        </aside>
+      </div>
+
+      <div class="table-card">
+        <div class="card-heading">
+          <div>
+            <span class="card-kicker">Table 2 · 文献报告值</span>
+            <h3>LAI 一元线性监测模型</h3>
+          </div>
+          <span class="table-note">独立验证 n = 30</span>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="LAI 模型表，可横向滚动">
+          <table>
+            <thead><tr><th>植被指数</th><th>拟合方程</th><th>R²</th><th>SE</th><th>RE / %</th><th>RMSE</th></tr></thead>
+            <tbody id="table2-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <details class="formula-details">
+        <summary>展开表 1：论文采用的五种植被指数公式与排印审计</summary>
+        <div class="formula-list" id="formula-list"></div>
+      </details>
+    </section>
+
+    <section class="section section-dark" id="yield">
+      <div class="section-heading section-heading-light">
+        <p class="section-index">04 / YIELD ESTIMATION</p>
+        <h2>估产模型：物候累积是否优于单时期</h2>
+        <p>图 2 在最终页面中实际呈现为两幅 5×4 灰度热图。选择指标并点击任意单元，可比较论文文字报告与像素色标反算。</p>
+      </div>
+
+      <div class="heatmap-layout">
+        <div class="heatmap-card">
+          <div class="card-heading">
+            <div>
+              <span class="card-kicker">Figure 2 · 交互复刻</span>
+              <h3 id="heatmap-title">R² 决定系数热图</h3>
+            </div>
+            <div class="segmented segmented-dark" id="heatmap-tabs" role="tablist" aria-label="选择热图指标">
+              <button type="button" role="tab" aria-selected="true" data-metric="R2">R²</button>
+              <button type="button" role="tab" aria-selected="false" data-metric="RMSE">RMSE</button>
+            </div>
+          </div>
+          <div class="heatmap-legend" aria-label="热图图例">
+            <span id="legend-low">较低</span>
+            <span class="legend-ramp" aria-hidden="true"></span>
+            <span id="legend-high">较高</span>
+            <small id="legend-range"></small>
+          </div>
+          <div class="table-scroll heatmap-scroll" tabindex="0" role="region" aria-label="估产模型热图，可横向滚动">
+            <table class="heatmap-table" id="heatmap-grid"></table>
+          </div>
+        </div>
+
+        <aside class="heatmap-insight">
+          <span class="card-kicker">选中单元</span>
+          <div id="heatmap-detail">
+            <p class="detail-placeholder">点击或聚焦任意热图单元查看指数、时期和数值。</p>
+          </div>
+          <div class="insight-divider"></div>
+          <span class="card-kicker">论文报告最优估产模型</span>
+          <div class="best-model-card">
+            <div class="best-model-head"><strong>GNDVI · T1–T3</strong><span>累积三时期</span></div>
+            <div class="best-model-values"><div><span>R²</span><strong>0.87</strong></div><div><span>RMSE</span><strong>405.42</strong><small>kg/hm²</small></div></div>
+            <div class="equation-box">Y = 13226 × Σ GNDVI<sub>Ti</sub> + 3887</div>
+          </div>
+          <p class="heatmap-conclusion" id="heatmap-conclusion">数字化趋势支持“累积多时期改善估产”：GNDVI 的累积方案在 R² 上升高、RMSE 下降。</p>
+        </aside>
+      </div>
+
+      <div class="yield-comparison">
+        <article>
+          <span class="comparison-label reported">论文文字</span>
+          <strong>R² 0.87</strong>
+          <p>GNDVI T1–T3 累计模型被作者报告为最优估产方案。</p>
+        </article>
+        <article>
+          <span class="comparison-label digitized">色标数字化</span>
+          <strong id="digitized-best-r2">R² 0.996</strong>
+          <p>最高单元同样为 GNDVI T1–T3，但粗灰度色阶不能还原作者原始浮点结果。</p>
+        </article>
+        <article>
+          <span class="comparison-label recomputed">趋势复算</span>
+          <strong>累积方案 ↑</strong>
+          <p>GNDVI 的 R²：T1 &lt; T3 &lt; T2 &lt; T1–T3；RMSE 呈相反方向。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="audit">
+      <div class="section-heading">
+        <p class="section-index">05 / SCIENTIFIC AUDIT</p>
+        <h2>复现不是把图重画一遍</h2>
+        <p>当原始数据不可得时，最诚实的复现应把可见证据、计算值与不一致之处同时交付。项目保留了三类重要审计发现。</p>
+      </div>
+
+      <div class="audit-grid">
+        <article class="audit-card">
+          <span class="audit-number">A</span>
+          <h3>论文报告值与数字化值并不相等</h3>
+          <p>数字化 GNDVI 散点复算 RMSE 为 <strong>0.424</strong>，论文表 2 为 <strong>1.021</strong>；热图反算最优 R²/RMSE 约为 <strong>0.996 / 209.1</strong>，正文报告为 <strong>0.87 / 405.42</strong>。</p>
+          <p class="audit-action">处理：区分两套证据，用图件检查趋势，用作者原表作为报告指标；不为了贴合而调点或改色标。</p>
+        </article>
+        <article class="audit-card">
+          <span class="audit-number">B</span>
+          <h3>表 1 的公式排印需要警觉</h3>
+          <p>OSAVI 分母被排成 <code>+0.6</code>；GNDVI 表内可见分子/分母使用红、绿项，而常见定义使用近红外、绿项。二者都与常见教科书形式不同。</p>
+          <p class="audit-action">处理：按论文原样结构化并标注异常；没有原始反射率时，不将可能存在歧义的公式当作已复算验证。</p>
+        </article>
+        <article class="audit-card">
+          <span class="audit-number">C</span>
+          <h3>趋势比绝对值更稳健</h3>
+          <p>即使灰度量化粗糙，GNDVI 累积方案的数字化 R² 最高、RMSE 达到最低梯队，且相对三个单时期方案双向改善，这与论文核心物候累积论点一致。</p>
+          <p class="audit-action">处理：分别报告排序支持、绝对误差限制和原始数据不可得的证据强度。</p>
+        </article>
+      </div>
+
+      <div class="application-strip">
+        <div class="application-copy">
+          <span class="card-kicker">Fig. 3–4 · 示范区应用（论文报告）</span>
+          <h3>模型迁移到 2019-08-09 七里营镇玉米示范区</h3>
+          <p>应用精度低于小区试验，作者认为可能来自品种和管理差异。以下数值来自正文，不是本研究重新推理出的现场观测。</p>
+        </div>
+        <div class="application-metrics">
+          <div><strong>2.8–5.1</strong><span>LAI 制图范围</span></div>
+          <div><strong>4800–8445</strong><span>产量范围 kg/hm²</span></div>
+          <div><strong>18</strong><span>随机验证样点</span></div>
+          <div><strong>7.5% / 8.8%</strong><span>LAI / 产量平均相对误差</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="reproduce">
+      <div class="section-heading">
+        <p class="section-index">06 / REPRODUCIBILITY</p>
+        <h2>每个结论都能回到文件与代码</h2>
+        <p>仓库保留项目专用 SKILL、论文证据表、派生 CSV、数字化审计、统计脚本、调用记录和网页源代码。原始受版权保护 PDF 不随仓库分发。</p>
+      </div>
+
+      <div class="resource-grid">
+        <a class="resource-card" href="https://github.com/Persistentxx/ai4s-maize-uav-lai-yield-repro/blob/main/.skills/maize-uav-lai-yield-repro/SKILL.md" target="_blank" rel="noreferrer">
+          <span class="resource-type">SELF-BUILT SKILL</span>
+          <h3>项目工作流规范</h3>
+          <p>任务边界、输入规范、数字化步骤、质控阈值、交付与禁止事项。</p>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-card" href="https://github.com/Persistentxx/ai4s-maize-uav-lai-yield-repro/tree/main/scripts" target="_blank" rel="noreferrer">
+          <span class="resource-type">PYTHON</span>
+          <h3>数字化与分析代码</h3>
+          <p><code>digitize_paper.py</code>、<code>reproduce.py</code>、<code>build_site.py</code> 组成可重复流水线。</p>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-card" href="https://github.com/Persistentxx/ai4s-maize-uav-lai-yield-repro/tree/main/data" target="_blank" rel="noreferrer">
+          <span class="resource-type">OPEN DATA</span>
+          <h3>结构化证据与派生数据</h3>
+          <p>90 个散点、40 个热图单元、表 1–2、论文明确报告值及 PDF 哈希。</p>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-card" href="https://github.com/Persistentxx/ai4s-maize-uav-lai-yield-repro/tree/main/results" target="_blank" rel="noreferrer">
+          <span class="resource-type">AUDIT</span>
+          <h3>复算结果与验证报告</h3>
+          <p><code>summary.json</code>、数字化审计、断言结果与不匹配原因。</p>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="run-panel">
+        <div>
+          <span class="card-kicker">本地重复整个项目</span>
+          <h3>三条命令，从论文到网页</h3>
+        </div>
+        <pre aria-label="复现命令"><code><span># 1. 数字化 Figure 1 / 2（需自备合法获取的论文 PDF）</span>
+python scripts/digitize_paper.py --pdf /path/to/paper.pdf
+
+<span># 2. 确定性复算与质量断言</span>
+python scripts/reproduce.py
+
+<span># 3. 生成网页数据包</span>
+python scripts/build_site.py</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <strong>AI4S 玉米无人机遥感复现</strong>
+        <p>公开教学与研究复现项目。论文版权归原作者与期刊所有；本项目仅分发新写的分析、文本和数字化派生数据。</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Persistentxx/ai4s-maize-uav-lai-yield-repro" target="_blank" rel="noreferrer">GitHub 仓库</a>
+        <a href="https://doi.org/10.13597/j.cnki.maize.science.20200613" target="_blank" rel="noreferrer">论文 DOI</a>
+        <a href="#top">返回顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

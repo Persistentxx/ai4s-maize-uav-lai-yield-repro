@@ -1,0 +1,115 @@
+{
+  "source_sha256": "553800d5f1e1a3b1ca71215393de6c75512ce30cd9fbcc86da4a9456d25ad6c3",
+  "page_count": 6,
+  "scatter": {
+    "method": "hollow-square template matching",
+    "template_outer_px": [
+      12,
+      12
+    ],
+    "template_inner_white_px": [
+      8,
+      8
+    ],
+    "dark_threshold_gray": 140,
+    "score_formula": "0.70 * border_dark_fraction + 0.30 * inner_white_fraction",
+    "border_dark_min": 0.68,
+    "inner_white_min": 0.25,
+    "candidate_score_threshold": 0.79,
+    "non_max_suppression_radius_px": 5,
+    "selected_per_panel": 30,
+    "panels": {
+      "GNDVI": {
+        "xref": 159,
+        "panel_pixels": [
+          358,
+          322
+        ],
+        "axis_calibration_px": {
+          "x_value_3_pixel": 60.5,
+          "x_px_per_unit": 55.0,
+          "y_value_8_pixel": 21.5,
+          "y_px_per_unit": -51.0
+        },
+        "raw_candidate_count": 31,
+        "after_nms_count": 30,
+        "selected_count": 30,
+        "selected_score_min": 0.7937,
+        "selected_score_max": 0.8687
+      },
+      "EVI": {
+        "xref": 162,
+        "panel_pixels": [
+          405,
+          327
+        ],
+        "axis_calibration_px": {
+          "x_value_3_pixel": 67.5,
+          "x_px_per_unit": 60.4,
+          "y_value_8_pixel": 24.5,
+          "y_px_per_unit": -50.8
+        },
+        "raw_candidate_count": 36,
+        "after_nms_count": 36,
+        "selected_count": 30,
+        "selected_score_min": 0.8125,
+        "selected_score_max": 0.8687
+      },
+      "NDVI": {
+        "xref": 160,
+        "panel_pixels": [
+          376,
+          323
+        ],
+        "axis_calibration_px": {
+          "x_value_3_pixel": 64.5,
+          "x_px_per_unit": 57.6,
+          "y_value_8_pixel": 16.5,
+          "y_px_per_unit": -51.4
+        },
+        "raw_candidate_count": 32,
+        "after_nms_count": 32,
+        "selected_count": 30,
+        "selected_score_min": 0.7937,
+        "selected_score_max": 0.8687
+      }
+    }
+  },
+  "heatmap": {
+    "method": "cell center grayscale lookup in the adjacent colorbar gradient",
+    "classification": "two 5x4 grayscale heatmaps, not bar charts",
+    "rows": [
+      "NDVI",
+      "EVI",
+      "SAVI",
+      "OSAVI",
+      "GNDVI"
+    ],
+    "columns": [
+      "T1",
+      "T2",
+      "T3",
+      "T1-3"
+    ],
+    "cell_count": 40,
+    "calibrations": {
+      "R2": {
+        "gradient_x_px": 1100,
+        "y_start_px": 171,
+        "y_end_px": 854,
+        "top_value": 1.0,
+        "bottom_value": 0.2,
+        "decimals": 3
+      },
+      "RMSE": {
+        "gradient_x_px": 2900,
+        "y_start_px": 171,
+        "y_end_px": 873,
+        "top_value": 1000.0,
+        "bottom_value": 200.0,
+        "decimals": 1
+      }
+    },
+    "limitation": "The printed grayscale bins are coarse; values are digitized estimates, not original model outputs."
+  }
+}

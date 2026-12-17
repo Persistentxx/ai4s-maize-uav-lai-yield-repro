@@ -1,0 +1,41 @@
+metric,vegetation_index,period,period_label,value,gray_level,gradient_position_px
+R2,NDVI,T1,拔节期 Jointing,0.472,197,622.0
+R2,NDVI,T2,抽雄期 Tasseling,0.864,74,287.0
+R2,NDVI,T3,吐丝期 Silking,0.735,121,397.0
+R2,NDVI,T1-3,多生育期累积 Multiple growth,0.864,74,287.0
+R2,EVI,T1,拔节期 Jointing,0.343,220,732.0
+R2,EVI,T2,抽雄期 Tasseling,0.527,188,575.0
+R2,EVI,T3,吐丝期 Silking,0.527,188,575.0
+R2,EVI,T1-3,多生育期累积 Multiple growth,0.735,121,397.0
+R2,SAVI,T1,拔节期 Jointing,0.205,245,850.0
+R2,SAVI,T2,抽雄期 Tasseling,0.735,121,397.0
+R2,SAVI,T3,吐丝期 Silking,0.472,197,622.0
+R2,SAVI,T1-3,多生育期累积 Multiple growth,0.527,188,575.0
+R2,OSAVI,T1,拔节期 Jointing,0.205,245,850.0
+R2,OSAVI,T2,抽雄期 Tasseling,0.735,121,397.0
+R2,OSAVI,T3,吐丝期 Silking,0.735,121,397.0
+R2,OSAVI,T1-3,多生育期累积 Multiple growth,0.735,121,397.0
+R2,GNDVI,T1,拔节期 Jointing,0.472,197,622.0
+R2,GNDVI,T2,抽雄期 Tasseling,0.864,74,287.0
+R2,GNDVI,T3,吐丝期 Silking,0.735,121,397.0
+R2,GNDVI,T1-3,多生育期累积 Multiple growth,0.996,27,174.0
+RMSE,NDVI,T1,拔节期 Jointing,733.3,123,405.0
+RMSE,NDVI,T2,抽雄期 Tasseling,337.9,212,752.0
+RMSE,NDVI,T3,吐丝期 Silking,472.4,172,634.0
+RMSE,NDVI,T1-3,多生育期累积 Multiple growth,209.1,245,865.0
+RMSE,EVI,T1,拔节期 Jointing,733.3,123,405.0
+RMSE,EVI,T2,抽雄期 Tasseling,472.4,172,634.0
+RMSE,EVI,T3,吐丝期 Silking,594.3,152,527.0
+RMSE,EVI,T1-3,多生育期累积 Multiple growth,337.9,212,752.0
+RMSE,SAVI,T1,拔节期 Jointing,867.8,70,287.0
+RMSE,SAVI,T2,抽雄期 Tasseling,594.3,152,527.0
+RMSE,SAVI,T3,吐丝期 Silking,594.3,152,527.0
+RMSE,SAVI,T1-3,多生育期累积 Multiple growth,337.9,212,752.0
+RMSE,OSAVI,T1,拔节期 Jointing,996.6,22,174.0
+RMSE,OSAVI,T2,抽雄期 Tasseling,594.3,152,527.0
+RMSE,OSAVI,T3,吐丝期 Silking,733.3,123,405.0
+RMSE,OSAVI,T1-3,多生育期累积 Multiple growth,472.4,172,634.0
+RMSE,GNDVI,T1,拔节期 Jointing,867.8,70,287.0
+RMSE,GNDVI,T2,抽雄期 Tasseling,337.9,212,752.0
+RMSE,GNDVI,T3,吐丝期 Silking,594.3,152,527.0
+RMSE,GNDVI,T1-3,多生育期累积 Multiple growth,209.1,245,865.0

@@ -1,0 +1,6 @@
+vegetation_index,equation,r_squared,standard_error,relative_error_pct,rmse,validation_n
+NDVI,y=0.415x+1.577,0.826,0.051,9.7,1.113,30
+EVI,y=2.670x-1.241,0.832,0.037,9.5,1.177,30
+SAVI,y=1.754x-0.547,0.687,0.132,11.6,1.551,30
+OSAVI,y=0.458x+1.774,0.643,0.135,12.2,1.414,30
+GNDVI,y=0.351x+1.536,0.834,0.016,8.3,1.021,30
