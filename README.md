@@ -90,6 +90,7 @@ RMSE: T1 867.8 > T3 594.3 > T2 337.9 > T1-3 209.1
 |-- assets/
 |   |-- app.js
 |   |-- data.js
+|   |-- favicon.svg
 |   `-- style.css
 |-- data/
 |   |-- digitized/
@@ -112,6 +113,7 @@ RMSE: T1 867.8 > T3 594.3 > T2 337.9 > T1-3 209.1
 |   |-- build_site.py
 |   `-- test_site.py
 |-- workflow/invocation_log.md
+|-- favicon.ico
 |-- index.html
 `-- requirements.txt
 ```
